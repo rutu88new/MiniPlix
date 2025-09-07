@@ -1,0 +1,13 @@
+[Unit]
+Description=Puppet Telethon Worker
+After=network.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/opt/two_layer_bot
+EnvironmentFile=/opt/two_layer_bot/.env
+ExecStart=/usr/bin/env python3 puppet.py
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
